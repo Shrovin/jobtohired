@@ -229,3 +229,4 @@ __marimo__/
 *.tfvars
 crash.log
 local.settings.json
+_data/
