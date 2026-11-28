@@ -77,3 +77,74 @@ resource "azurerm_role_assignment" "lake_me" {
   role_definition_name = "Storage Blob Data Contributor"
   principal_id         = data.azurerm_client_config.current.object_id
 }
+
+# ---------- Azure Function for ingestion ----------
+
+# Storage used by the Function itself (code package + internal state)
+resource "azurerm_storage_account" "func" {
+  name                            = "stjthfunc26"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  allow_nested_items_to_be_public = false
+}
+
+resource "azurerm_storage_container" "deploy" {
+  name                  = "deployments"
+  storage_account_id    = azurerm_storage_account.func.id
+  container_access_type = "private"
+}
+
+# Serverless Flex Consumption plan
+resource "azurerm_service_plan" "func" {
+  name                = "asp-jobtohired"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  os_type             = "Linux"
+  sku_name            = "FC1"
+}
+
+# The Function App, with its own managed identity
+resource "azurerm_function_app_flex_consumption" "ingest" {
+  name                = "func-jobtohired-ingest26"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  service_plan_id     = azurerm_service_plan.func.id
+  https_only          = true
+
+  storage_container_type      = "blobContainer"
+  storage_container_endpoint  = "${azurerm_storage_account.func.primary_blob_endpoint}${azurerm_storage_container.deploy.name}"
+  storage_authentication_type = "StorageAccountConnectionString"
+  storage_access_key          = azurerm_storage_account.func.primary_access_key
+
+  runtime_name           = "python"
+  runtime_version        = "3.12"
+  maximum_instance_count = 40
+  instance_memory_in_mb  = 2048
+
+  identity {
+    type = "SystemAssigned"
+  }
+
+  site_config {}
+
+  app_settings = {
+    KEY_VAULT_URL       = azurerm_key_vault.kv.vault_uri
+    STORAGE_ACCOUNT_URL = azurerm_storage_account.lake.primary_blob_endpoint
+  }
+}
+
+# Let the Function READ secrets (not change them)
+resource "azurerm_role_assignment" "func_kv" {
+  scope                = azurerm_key_vault.kv.id
+  role_definition_name = "Key Vault Secrets User"
+  principal_id         = azurerm_function_app_flex_consumption.ingest.identity[0].principal_id
+}
+
+# Let the Function write raw files into the lake
+resource "azurerm_role_assignment" "func_lake" {
+  scope                = azurerm_storage_account.lake.id
+  role_definition_name = "Storage Blob Data Contributor"
+  principal_id         = azurerm_function_app_flex_consumption.ingest.identity[0].principal_id
+}

@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+import os
 from datetime import datetime, timezone
 
 import gspread
@@ -8,11 +9,13 @@ from azure.identity import DefaultAzureCredential
 from azure.keyvault.secrets import SecretClient
 from azure.storage.blob import BlobServiceClient, ContentSettings
 
-# Address of the Key Vault that holds the secrets
-KEY_VAULT_URL = "https://kv-jobtohired26.vault.azure.net/"
-
-# Address of the data lake and the raw (bronze) container
-STORAGE_ACCOUNT_URL = "https://jobtohiredlake26.blob.core.windows.net"
+# Settings: read from environment variables in Azure, with local defaults
+KEY_VAULT_URL = os.environ.get(
+    "KEY_VAULT_URL", "https://kv-jobtohired26.vault.azure.net/"
+)
+STORAGE_ACCOUNT_URL = os.environ.get(
+    "STORAGE_ACCOUNT_URL", "https://jobtohiredlake26.blob.core.windows.net"
+)
 BRONZE_CONTAINER = "bronze"
 
 # Read-only access to Google Sheets (least privilege)
@@ -58,11 +61,16 @@ def save_to_bronze(credential, csv_text):
     return blob_path
 
 
-if __name__ == "__main__":
+def run():
+    """Full ingestion: secrets -> sheet -> bronze. Returns (responses, path)."""
     credential = DefaultAzureCredential()
     sa_key, sheet_id = get_secrets(credential)
     rows = read_responses(sa_key, sheet_id)
-    print(f"Columns in the sheet: {len(rows[0])}")
-    print(f"Responses found: {len(rows) - 1}")
     path = save_to_bronze(credential, rows_to_csv(rows))
+    return len(rows) - 1, path
+
+
+if __name__ == "__main__":
+    responses, path = run()
+    print(f"Responses found: {responses}")
     print(f"Saved to bronze: {path}")
