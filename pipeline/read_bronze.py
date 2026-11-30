@@ -1,3 +1,5 @@
+import os
+import sys
 from pathlib import Path
 
 from azure.identity import DefaultAzureCredential
@@ -28,7 +30,9 @@ def download_latest_bronze():
 
 
 def get_spark():
-    """Start a local Spark session."""
+    """Start a local Spark session that uses this exact Python for its workers."""
+    os.environ["PYSPARK_PYTHON"] = sys.executable
+    os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
     spark = (
         SparkSession.builder.master("local[*]")
         .appName("jobtohired-pipeline")

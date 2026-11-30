@@ -7,6 +7,8 @@ from pyspark.sql import functions as F
 
 from read_bronze import download_latest_bronze, get_spark
 from schema import CLEAN_NAMES, FACTORS, MARKET, read_raw_header, validate_header
+from dq import RUN_ID, build_log, check_ratings, check_respondents, enforce_threshold, keep_valid_respondents
+from lake import upload_layer
 
 LOCAL_SILVER = Path(__file__).parent / "_data" / "silver"
 TIMESTAMP_FORMAT = "dd/MM/yyyy HH:mm:ss"
@@ -205,12 +207,28 @@ if __name__ == "__main__":
         "open_text": build_open_text(df),
     }
 
-    print("Timestamps parsed (should not be null):")
-    tables["respondents"].select("submitted_at").show(3)
-    print("Average 'helps get hired' rating by group and factor:")
-    (tables["factor_ratings"].groupBy("factor").pivot("respondent_group")
-     .agg(F.round(F.avg("rating"), 1)).orderBy("factor").show())
+    # ---------- data quality ----------
+    total = tables["respondents"].count()
+    valid, quarantine, log = check_respondents(tables["respondents"])
+    enforce_threshold(total, quarantine.count())
+
+    tables["respondents"] = valid
+    valid_ids = valid.select("response_id")
+    for name in ["factor_ratings", "market_ratings", "channels_used",
+                 "improvements", "reject_reasons", "open_text"]:
+        tables[name] = keep_valid_respondents(tables[name], valid_ids)
+    for name in ["factor_ratings", "market_ratings"]:
+        tables[name], entry = check_ratings(tables[name], name)
+        log.append(entry)
+
+    tables["dq_log"] = build_log(spark, log, blob_name)
+    tables["quarantine"] = quarantine
+
+    print("Data quality results:")
+    tables["dq_log"].select("check_name", "table_name", "rows_checked",
+                            "rows_failed", "status").show(truncate=False)
 
     for name, table in tables.items():
         save(table, name)
+    upload_layer(LOCAL_SILVER, "silver", list(tables.keys()), RUN_ID)
     spark.stop()
