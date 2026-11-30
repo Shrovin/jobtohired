@@ -148,3 +148,31 @@ resource "azurerm_role_assignment" "func_lake" {
   role_definition_name = "Storage Blob Data Contributor"
   principal_id         = azurerm_function_app_flex_consumption.ingest.identity[0].principal_id
 }
+
+resource "azurerm_user_assigned_identity" "github" {
+  name                = "id-jobtohired-github"
+  resource_group_name = "rg-jobtohired"
+  location            = "northeurope"
+}
+
+resource "azurerm_federated_identity_credential" "github_main" {
+  name                = "github-main-branch"
+  user_assigned_identity_id = azurerm_user_assigned_identity.github.id
+  audience            = ["api://AzureADTokenExchange"]
+  issuer              = "https://token.actions.githubusercontent.com"
+  subject             = "repo:Shrovin/jobtohired:ref:refs/heads/main"
+}
+
+resource "azurerm_role_assignment" "github_lake" {
+  scope                = azurerm_storage_account.lake.id
+  role_definition_name = "Storage Blob Data Contributor"
+  principal_id         = azurerm_user_assigned_identity.github.principal_id
+}
+
+output "github_client_id" {
+  value = azurerm_user_assigned_identity.github.client_id
+}
+
+output "github_tenant_id" {
+  value = azurerm_user_assigned_identity.github.tenant_id
+}
