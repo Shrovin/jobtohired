@@ -3,3 +3,4 @@ pandas<3.0
 pyarrow
 azure-identity
 azure-storage-blob
+openai

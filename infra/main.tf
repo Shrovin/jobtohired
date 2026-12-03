@@ -176,3 +176,47 @@ output "github_client_id" {
 output "github_tenant_id" {
   value = azurerm_user_assigned_identity.github.tenant_id
 }
+
+# ---------- AI layer: Azure OpenAI for theme classification ----------
+resource "azurerm_cognitive_account" "openai" {
+  name                  = "oai-jobtohired26"
+  location              = "swedencentral"
+  resource_group_name   = "rg-jobtohired"
+  kind                  = "OpenAI"
+  sku_name              = "S0"
+  custom_subdomain_name = "oai-jobtohired26"
+  local_auth_enabled    = false # no API keys: sign-in with Entra ID only
+}
+
+resource "azurerm_cognitive_deployment" "mini" {
+  name                 = "gpt-4.1-mini"
+  cognitive_account_id = azurerm_cognitive_account.openai.id
+
+  model {
+    format  = "OpenAI"
+    name    = "gpt-4.1-mini"
+    version = "2025-04-14"
+  }
+
+  sku {
+    name     = "GlobalStandard"
+    capacity = 10 # 10k tokens per minute: plenty for ~50 short answers
+  }
+}
+
+# You (for running locally) and the GitHub pipeline identity can call the model
+resource "azurerm_role_assignment" "openai_me" {
+  scope                = azurerm_cognitive_account.openai.id
+  role_definition_name = "Cognitive Services OpenAI User"
+  principal_id         = data.azurerm_client_config.current.object_id
+}
+
+resource "azurerm_role_assignment" "openai_github" {
+  scope                = azurerm_cognitive_account.openai.id
+  role_definition_name = "Cognitive Services OpenAI User"
+  principal_id         = azurerm_user_assigned_identity.github.principal_id
+}
+
+output "openai_endpoint" {
+  value = azurerm_cognitive_account.openai.endpoint
+}

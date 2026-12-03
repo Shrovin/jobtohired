@@ -230,3 +230,5 @@ __marimo__/
 crash.log
 local.settings.json
 _data/
+# Power BI files contain data - never commit
+*.pbix

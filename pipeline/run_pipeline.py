@@ -2,7 +2,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-STEPS = ["silver.py", "gold.py"]
+STEPS = ["silver.py", "gold.py", "ai_themes.py"]
 
 if __name__ == "__main__":
     here = Path(__file__).parent
