@@ -16,3 +16,10 @@
 - **Gold:** star schema (8 dimensions, 4 facts); every fact carries all dimension keys; reconciliation checks against silver and no missing keys.
 - **Orchestration:** GitHub Actions every 6 hours with OIDC federated identity (no stored secrets), bound to the repo's immutable ID.
 - **Lesson learned:** GitHub's OIDC subject now uses immutable owner and repo IDs, so the federated credential must match `repo:owner@id/repo@id:ref:...`.
+## Step 6: AI layer
+
+- **Azure OpenAI** (gpt-4.1-mini, Sweden Central) created with Terraform, with **API keys disabled**: only the pipeline's managed identity (OIDC) and the developer can call it, using the least-privilege "Cognitive Services OpenAI User" role.
+- **ai_themes.py** labels every free-text answer with one **theme** from a fixed taxonomy (10 themes) and a **sentiment**, using **strict JSON-schema output** and temperature 0, so the model can only return valid, repeatable labels.
+- **Incremental:** previously labelled answers are skipped, so only new answers are sent to the model and the cost is near zero.
+- **Safeguards:** the prompt treats answers as data, not instructions (prompt-injection guard); a check stops the run if any answer is missing a label; logs show counts only, never the answers.
+- Output: `gold/fact_text_themes` with dimension keys, so Power BI can slice themes by role and country.
