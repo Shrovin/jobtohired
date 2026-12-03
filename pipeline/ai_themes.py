@@ -128,7 +128,7 @@ if __name__ == "__main__":
     # Attach the dimension keys so Power BI can slice themes by role, country, etc.
     key_columns = [c for c in answers.columns if c.endswith("_key")]
     themes = labels.merge(
-        answers[["response_id", "question", *key_columns]], on=["response_id", "question"], how="inner"
+        answers[["response_id", "question", "answer", *key_columns]], on=["response_id", "question"], how="inner"
     )
 
     # Check: every current answer must have exactly one label

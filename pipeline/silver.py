@@ -23,12 +23,20 @@ INDUSTRY_OTHER_MAP = {
     "consulting": "Consulting",
     "business services, consultancy": "Consulting",
     "merchant navy": "Maritime",
+    "eventd": "Hospitality and food",
+    "events": "Hospitality and food",
 }
 KNOWN_ROLE_TYPES = [
     "Technical (IT, data, engineering)", "Business and finance",
     "Customer-facing / operations",
 ]
-ROLE_TYPE_OTHER_MAP = {"sap consultant": "Technical (IT, data, engineering)"}
+ROLE_TYPE_OTHER_MAP = {
+    "sap consultant": "Technical (IT, data, engineering)",
+    "navigation": "Maritime / navigation",
+    "navigating officer": "Maritime / navigation",
+    "doctor": "Healthcare / clinical",
+    "manufacturing, engineering, operations, etc": "Manufacturing & engineering",
+}
 
 CHANNELS = [
     "LinkedIn", "Indeed / other job boards", "Company websites",
