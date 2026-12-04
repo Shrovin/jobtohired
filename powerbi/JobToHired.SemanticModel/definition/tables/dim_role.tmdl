@@ -1,0 +1,52 @@
+table dim_role
+	lineageTag: a01c4bea-5182-4da4-ae41-093b7557ec24
+
+	column role_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 04a1e3e6-995c-4fa6-acd3-c5bf9c5615c6
+		summarizeBy: none
+		sourceColumn: role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		lineageTag: 24853893-6119-4e2c-abc5-7fdccf7be0ca
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_label
+		dataType: string
+		lineageTag: 0f8cddce-cbd6-48a7-bef2-8cc3fafb09d8
+		summarizeBy: none
+		sourceColumn: role_label
+		sortByColumn: role_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 6de9f0d8-fefc-451c-91bd-5e0e12517248
+		summarizeBy: sum
+		sourceColumn: role_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_role = m
+		mode: import
+		source =
+				let
+				    Source = fnGold("dim_role")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

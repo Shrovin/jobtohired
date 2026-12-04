@@ -1,0 +1,32 @@
+table dim_country
+	lineageTag: ce085acd-8995-4dfe-b552-217141bae21c
+
+	column country_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 79a457bd-2740-41a0-b7d6-676858d98e21
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 62d227e7-4903-47c2-bd6e-e8fa6c2090fd
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_country = m
+		mode: import
+		source =
+				let
+				    Source = fnGold("dim_country")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

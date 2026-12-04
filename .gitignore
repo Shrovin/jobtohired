@@ -232,3 +232,6 @@ local.settings.json
 _data/
 # Power BI files contain data - never commit
 *.pbix
+# Power BI project: local data cache and personal settings - never commit
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

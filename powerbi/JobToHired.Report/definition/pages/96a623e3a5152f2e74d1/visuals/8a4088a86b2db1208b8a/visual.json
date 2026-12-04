@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8a4088a86b2db1208b8a",
+  "position": {
+    "x": 346,
+    "y": 540,
+    "z": 6000,
+    "height": 53.333333333333336,
+    "width": 1178.3333333333335,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Early finding:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": " 96% of job seekers apply through LinkedIn, but none of the 10 recently hired got their job there. Referrals (4), company websites (3) and recruiters reaching out (2) led to offers. The top market pressures are visa rules (4.5) and the economy (4.4).",
+                    "textStyle": {
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,134 @@
+table fact_text_themes
+	lineageTag: 900c11af-38fe-4c76-b85a-29f4e8d2529f
+
+	column response_id
+		dataType: string
+		lineageTag: 9146245f-d254-43e9-9c97-a4176d4f66ff
+		summarizeBy: none
+		sourceColumn: response_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column question
+		dataType: string
+		lineageTag: 97195d40-f18c-49ef-867e-b3b45ed9a837
+		summarizeBy: none
+		sourceColumn: question
+
+		annotation SummarizationSetBy = Automatic
+
+	column theme
+		dataType: string
+		lineageTag: 2793939d-bb43-412c-bcef-0016dfdfa169
+		summarizeBy: none
+		sourceColumn: theme
+
+		annotation SummarizationSetBy = Automatic
+
+	column sentiment
+		dataType: string
+		lineageTag: d15f4adb-ddbb-487e-afaa-fc0cbb5c03ee
+		summarizeBy: none
+		sourceColumn: sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: 5e6bb647-d12d-4025-a133-b34643f89653
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column labelled_at
+		dataType: string
+		lineageTag: 128d71f6-8f7f-417b-a9db-90f132093189
+		summarizeBy: none
+		sourceColumn: labelled_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 02d6e0ee-186d-4053-a904-82fe471ffd51
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d5019457-74aa-4a49-9ec7-c802fc8867e2
+		summarizeBy: none
+		sourceColumn: role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 215b39ff-44d4-4c17-9a5a-eb10cd76f036
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column industry_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f16ea201-0402-4419-b107-03c291f0859d
+		summarizeBy: none
+		sourceColumn: industry_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ec422e45-a5cf-418f-99c2-02517bf383e4
+		summarizeBy: none
+		sourceColumn: role_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column experience_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b8ac97b-88e1-4199-a67c-094ffcc2c563
+		summarizeBy: none
+		sourceColumn: experience_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d39e0b62-bf25-4e89-a6e7-536b843526e5
+		summarizeBy: none
+		sourceColumn: age_band_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column answer
+		dataType: string
+		lineageTag: 4a07a681-c986-4cc8-aed9-7153fa45fb4c
+		summarizeBy: none
+		sourceColumn: answer
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_text_themes = m
+		mode: import
+		source =
+				let
+				    Source = fnGold("fact_text_themes")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

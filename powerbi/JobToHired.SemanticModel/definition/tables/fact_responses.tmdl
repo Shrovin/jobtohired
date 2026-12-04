@@ -1,0 +1,230 @@
+table fact_responses
+	lineageTag: 2826ef76-0514-4c22-b73f-a81efa9f21ea
+
+	column response_id
+		dataType: string
+		lineageTag: 8fe9b767-af48-4c2e-8a37-9765843126a2
+		summarizeBy: none
+		sourceColumn: response_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column submitted_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7e5eb0ae-352e-4384-83e0-ed3ddefb57cc
+		summarizeBy: none
+		sourceColumn: submitted_at
+
+		variation Variation
+			isDefault
+			relationship: fa564784-412b-44ed-97bc-a82e64cfca3f
+			defaultHierarchy: LocalDateTable_215a0a6f-17c5-427b-ac63-079f4b282348.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: cdd90029-721b-454f-bd54-788683360928
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 249399cc-5fda-42f5-bfc5-ddaeb8eae1c1
+		summarizeBy: none
+		sourceColumn: role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e99879a9-7120-4a31-8d5d-b3fd9445c6d1
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column industry_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ba97ba8c-c760-4c22-8807-f33d3467b717
+		summarizeBy: none
+		sourceColumn: industry_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 81bda276-68ee-4d57-81d8-44b7dcd39d88
+		summarizeBy: none
+		sourceColumn: role_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column experience_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 15164894-9c30-4f9a-b339-3409a43dcca3
+		summarizeBy: none
+		sourceColumn: experience_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6856ac32-5842-4dae-a337-2fbe22cd6777
+		summarizeBy: none
+		sourceColumn: age_band_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column seek_time_looking
+		dataType: string
+		lineageTag: c756eb2c-4191-411d-860f-ba965254288f
+		summarizeBy: none
+		sourceColumn: seek_time_looking
+
+		annotation SummarizationSetBy = Automatic
+
+	column seek_applications
+		dataType: string
+		lineageTag: 5f52fb12-6f05-44d0-a8bf-3e8f41e7d923
+		summarizeBy: none
+		sourceColumn: seek_applications
+
+		annotation SummarizationSetBy = Automatic
+
+	column seek_interviews
+		dataType: string
+		lineageTag: a258a012-f042-47a9-a911-2fbf6dad2c07
+		summarizeBy: none
+		sourceColumn: seek_interviews
+
+		annotation SummarizationSetBy = Automatic
+
+	column seek_referrals
+		dataType: string
+		lineageTag: af7ee3ca-b091-47a0-84e1-46a4be34ab5d
+		summarizeBy: none
+		sourceColumn: seek_referrals
+
+		annotation SummarizationSetBy = Automatic
+
+	column seek_stress
+		dataType: double
+		lineageTag: 93363c01-6a1e-4e83-9d68-d8aeb4f5b8fc
+		summarizeBy: sum
+		sourceColumn: seek_stress
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column change_tenure
+		dataType: string
+		lineageTag: b1744e77-6c89-40bd-8348-55c67db1e133
+		summarizeBy: none
+		sourceColumn: change_tenure
+
+		annotation SummarizationSetBy = Automatic
+
+	column change_reason
+		dataType: string
+		lineageTag: 694d7abf-57a4-41a9-884d-aaab7c6d5fd1
+		summarizeBy: none
+		sourceColumn: change_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column change_field
+		dataType: string
+		lineageTag: cb7efa7f-d22e-42b3-b7c9-2d27774bc481
+		summarizeBy: none
+		sourceColumn: change_field
+
+		annotation SummarizationSetBy = Automatic
+
+	column hired_search_length
+		dataType: string
+		lineageTag: 9c9ebbbc-3ed1-4061-b3bf-89916ce20e0b
+		summarizeBy: none
+		sourceColumn: hired_search_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column hired_applications
+		dataType: string
+		lineageTag: 62a8dc9f-5cea-4665-887e-70b489f9c992
+		summarizeBy: none
+		sourceColumn: hired_applications
+
+		annotation SummarizationSetBy = Automatic
+
+	column hired_channel
+		dataType: string
+		lineageTag: f435e5a8-7718-4602-b422-d31f8cb02c68
+		summarizeBy: none
+		sourceColumn: hired_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column hired_job_wanted
+		dataType: string
+		lineageTag: e350d6e6-1247-402f-9be5-19498b8d401b
+		summarizeBy: none
+		sourceColumn: hired_job_wanted
+
+		annotation SummarizationSetBy = Automatic
+
+	column rec_applications_per_role
+		dataType: string
+		lineageTag: efaf5b7d-762e-40a6-bf26-25dd8dffd872
+		summarizeBy: none
+		sourceColumn: rec_applications_per_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column rec_ai_screening
+		dataType: string
+		lineageTag: 5df7462e-bb03-4396-a022-d6be708324d5
+		summarizeBy: none
+		sourceColumn: rec_ai_screening
+
+		annotation SummarizationSetBy = Automatic
+
+	column survey_version
+		dataType: string
+		lineageTag: c5d9d18a-a514-4eb7-bca1-62d89530c482
+		summarizeBy: none
+		sourceColumn: survey_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		lineageTag: 5fff57da-0545-4f34-9963-45a0bec427a8
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_responses = m
+		mode: import
+		source =
+				let
+				    Source = fnGold("fact_responses")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

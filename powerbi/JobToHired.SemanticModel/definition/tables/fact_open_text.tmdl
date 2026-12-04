@@ -1,0 +1,102 @@
+table fact_open_text
+	lineageTag: abdc77bd-fff2-4722-96e9-3f7a8e88dd60
+
+	column response_id
+		dataType: string
+		lineageTag: 7e7a82b1-c53e-4d84-af55-0a0cd172e200
+		summarizeBy: none
+		sourceColumn: response_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column question
+		dataType: string
+		lineageTag: 29ef0395-2d33-4e95-bbf3-4c98aa7383b0
+		summarizeBy: none
+		sourceColumn: question
+
+		annotation SummarizationSetBy = Automatic
+
+	column answer
+		dataType: string
+		lineageTag: 9c189d3a-4a94-4bcf-8ef0-8f40849f7733
+		summarizeBy: none
+		sourceColumn: answer
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 475b5504-04e4-4545-8841-e7e72a1e5853
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 36d26c10-e087-49e1-a12b-bc367db73b9c
+		summarizeBy: none
+		sourceColumn: role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 36c85e9d-fc37-4556-abc3-9d908ed5f24e
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column industry_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7185def2-7627-4804-975d-8a4c78eb146c
+		summarizeBy: none
+		sourceColumn: industry_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 36a2f77c-a60f-4ff0-9a62-b297b713512e
+		summarizeBy: none
+		sourceColumn: role_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column experience_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d59c6a8-9952-4484-b6a8-89edd17382b4
+		summarizeBy: none
+		sourceColumn: experience_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 49c73ee4-03bc-4e33-a346-d2bb721a6174
+		summarizeBy: none
+		sourceColumn: age_band_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_open_text = m
+		mode: import
+		source =
+				let
+				    Source = fnGold("fact_open_text")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,156 @@
+relationship fa564784-412b-44ed-97bc-a82e64cfca3f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_responses.submitted_at
+	toColumn: LocalDateTable_215a0a6f-17c5-427b-ac63-079f4b282348.Date
+
+relationship AutoDetected_22da1e65-cea7-43b4-96bb-983ad93ba4f9
+	fromColumn: fact_responses.role_key
+	toColumn: dim_role.role_key
+
+relationship AutoDetected_e295c00a-6a41-475e-9fe3-7e9b2a8189f6
+	fromColumn: fact_ratings.role_key
+	toColumn: dim_role.role_key
+
+relationship AutoDetected_ec72af58-8c52-4a51-91f5-0b779c58ceaa
+	fromColumn: fact_choices.role_key
+	toColumn: dim_role.role_key
+
+relationship AutoDetected_6a436cf8-2298-4f97-b773-638c961f4752
+	fromColumn: fact_open_text.role_key
+	toColumn: dim_role.role_key
+
+relationship AutoDetected_302a7ecd-564f-4416-91d0-5878142872ca
+	fromColumn: fact_ratings.factor_key
+	toColumn: dim_factor.factor_key
+
+relationship AutoDetected_a8d8c118-067b-403a-bca0-69335b453de1
+	fromColumn: fact_responses.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_22fb855c-4ffe-4ecc-9d2c-999d331965d3
+	fromColumn: fact_ratings.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_8bc631dc-8762-4c37-9934-02c7a9426fb0
+	fromColumn: fact_choices.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_ddc1d0e2-3279-4d30-9f2e-421aa055de2a
+	fromColumn: fact_open_text.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_ba706729-3979-43c0-acbc-ebd0d99bf2ea
+	fromColumn: fact_responses.country_key
+	toColumn: dim_country.country_key
+
+relationship AutoDetected_3b855bcb-83c7-48b4-abe2-505555bd8ada
+	fromColumn: fact_ratings.country_key
+	toColumn: dim_country.country_key
+
+relationship AutoDetected_bc31e9df-6da1-4d04-b76f-4cd695f9d5a2
+	fromColumn: fact_choices.country_key
+	toColumn: dim_country.country_key
+
+relationship AutoDetected_4f964a47-e495-409b-8cc2-3d1aa0662f72
+	fromColumn: fact_open_text.country_key
+	toColumn: dim_country.country_key
+
+relationship AutoDetected_a1d68e7b-2fb1-4d85-a254-47acf0ccd7db
+	fromColumn: fact_responses.industry_key
+	toColumn: dim_industry.industry_key
+
+relationship AutoDetected_bcc59aa7-d11c-46e7-afdc-58f4650abb7b
+	fromColumn: fact_ratings.industry_key
+	toColumn: dim_industry.industry_key
+
+relationship AutoDetected_aba06480-2e4d-4e0d-a44d-cc88548fb003
+	fromColumn: fact_choices.industry_key
+	toColumn: dim_industry.industry_key
+
+relationship AutoDetected_5f28fd0a-8e07-427b-b67b-2c8984df5bd0
+	fromColumn: fact_open_text.industry_key
+	toColumn: dim_industry.industry_key
+
+relationship AutoDetected_ddc31f5a-0e9e-40e4-a499-6e99c7b0a209
+	fromColumn: fact_responses.role_type_key
+	toColumn: dim_role_type.role_type_key
+
+relationship AutoDetected_70c93239-f1cb-435e-816d-8af8c476bcf1
+	fromColumn: fact_ratings.role_type_key
+	toColumn: dim_role_type.role_type_key
+
+relationship AutoDetected_c1083662-2b65-43b1-8b0b-ae5bd09d825a
+	fromColumn: fact_choices.role_type_key
+	toColumn: dim_role_type.role_type_key
+
+relationship AutoDetected_b4dec1ae-c106-4615-880c-a31922596229
+	fromColumn: fact_open_text.role_type_key
+	toColumn: dim_role_type.role_type_key
+
+relationship AutoDetected_64f71916-0580-4ee4-9bb3-02498aa7d036
+	fromColumn: fact_responses.experience_key
+	toColumn: dim_experience.experience_key
+
+relationship AutoDetected_0e046be8-f947-4bcb-a846-4b7dd1bf2349
+	fromColumn: fact_ratings.experience_key
+	toColumn: dim_experience.experience_key
+
+relationship AutoDetected_edc0cdd9-54bc-42b7-a5aa-be29e87e79df
+	fromColumn: fact_choices.experience_key
+	toColumn: dim_experience.experience_key
+
+relationship AutoDetected_80209367-4ae6-4589-a500-98f9e8cda29f
+	fromColumn: fact_open_text.experience_key
+	toColumn: dim_experience.experience_key
+
+relationship AutoDetected_e31ad464-9680-4c1f-a614-7b32530588e7
+	fromColumn: fact_responses.age_band_key
+	toColumn: dim_age_band.age_band_key
+
+relationship AutoDetected_c8612db6-2f2b-473a-8e3b-cfd4e9d29ec9
+	fromColumn: fact_ratings.age_band_key
+	toColumn: dim_age_band.age_band_key
+
+relationship AutoDetected_22f001dd-0090-4172-9c5e-040a721d0f8b
+	fromColumn: fact_choices.age_band_key
+	toColumn: dim_age_band.age_band_key
+
+relationship AutoDetected_88e50047-ccad-432e-b237-76731faca2a6
+	fromColumn: fact_open_text.age_band_key
+	toColumn: dim_age_band.age_band_key
+
+relationship AutoDetected_3de63e09-3327-4fae-84d2-4171ec9f0a12
+	fromColumn: fact_text_themes.role_key
+	toColumn: dim_role.role_key
+
+relationship AutoDetected_54ec321f-4880-405d-a819-f7a4569b05ef
+	fromColumn: fact_text_themes.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_ebb60588-d533-46b0-a1e5-2d7eb1ce9c92
+	fromColumn: fact_text_themes.country_key
+	toColumn: dim_country.country_key
+
+relationship AutoDetected_ec97f8b0-a9dd-4e84-86d4-34533fb1b12a
+	fromColumn: fact_text_themes.industry_key
+	toColumn: dim_industry.industry_key
+
+relationship AutoDetected_954567f2-4eb0-4963-bf73-cd95f0c00297
+	fromColumn: fact_text_themes.role_type_key
+	toColumn: dim_role_type.role_type_key
+
+relationship AutoDetected_45c2e8f2-13af-4e43-b1f4-e996c056e199
+	fromColumn: fact_text_themes.experience_key
+	toColumn: dim_experience.experience_key
+
+relationship AutoDetected_9affd540-51d8-402e-a3ff-45654a3ccc80
+	fromColumn: fact_text_themes.age_band_key
+	toColumn: dim_age_band.age_band_key
+
+relationship AutoDetected_5dce7ba9-3380-49fc-bd23-6315dec2d5a5
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_text_themes.answer
+	toColumn: fact_open_text.answer
+

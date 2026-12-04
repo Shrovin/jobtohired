@@ -1,0 +1,48 @@
+table dim_factor
+	lineageTag: 71eaa698-fba5-497b-a14e-15784abdd576
+
+	column factor_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e018a020-743c-4899-9a41-1c636847bf64
+		summarizeBy: none
+		sourceColumn: factor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column factor
+		dataType: string
+		lineageTag: 6cf67815-51cc-477e-90cf-bfbeeb20b757
+		summarizeBy: none
+		sourceColumn: factor
+
+		annotation SummarizationSetBy = Automatic
+
+	column factor_label
+		dataType: string
+		lineageTag: ce8b1279-a290-4eb9-850b-cc4f9ff071fb
+		summarizeBy: none
+		sourceColumn: factor_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column factor_type
+		dataType: string
+		lineageTag: 0662ae40-43fd-4ad5-bbd9-914ef8b7aa5c
+		summarizeBy: none
+		sourceColumn: factor_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_factor = m
+		mode: import
+		source =
+				let
+				    Source = fnGold("dim_factor")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

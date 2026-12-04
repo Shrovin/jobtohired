@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e8bbf3c3fa54aa640843",
+  "position": {
+    "x": 603.08949898658273,
+    "y": 269.64069749912056,
+    "z": 2000,
+    "height": 292.28228278530628,
+    "width": 773.93055160052927,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Rating Candidates"
+                }
+              },
+              "queryRef": "_Measures.Avg Rating Candidates",
+              "nativeQueryRef": "Candidates",
+              "displayName": "Candidates"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Rating Hired"
+                }
+              },
+              "queryRef": "_Measures.Avg Rating Hired",
+              "nativeQueryRef": "Hired",
+              "displayName": "Hired"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Rating Recruiters"
+                }
+              },
+              "queryRef": "_Measures.Avg Rating Recruiters",
+              "nativeQueryRef": "Recruiters",
+              "displayName": "Recruiters"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Perception Gap"
+                }
+              },
+              "queryRef": "_Measures.Perception Gap",
+              "nativeQueryRef": "Gap",
+              "displayName": "Gap"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Avg Rating Candidates"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "edf06f4ca20c6e7b5d13",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Rating Candidates"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "475281feaadf2c4d73a2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Rating Hired"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ab5361ab69134fac5717",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Rating Recruiters"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "014d0b79d5a3cd30ad3a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Perception Gap"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

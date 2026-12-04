@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d36b7a2c2aea5deb85e2",
+  "position": {
+    "x": 624,
+    "y": 120,
+    "z": 4000,
+    "height": 140,
+    "width": 172,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Recruiters"
+                }
+              },
+              "queryRef": "_Measures.Recruiters",
+              "nativeQueryRef": "Recruiters"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "156f1d69aabc234554cf",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Recruiters"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

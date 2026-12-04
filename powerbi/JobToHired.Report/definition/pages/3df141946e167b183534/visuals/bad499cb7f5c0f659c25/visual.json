@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bad499cb7f5c0f659c25",
+  "position": {
+    "x": 10,
+    "y": 764,
+    "z": 10000,
+    "height": 180,
+    "width": 890,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Early finding:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16pt"
+                    }
+                  },
+                  {
+                    "value": " Candidates underrate certifications and degrees: recruiters rated both 5/5, candidates about 3.5. Candidates overrate applying to many jobs (2.9 vs recruiters' 2.0). Both sides agree a tailored CV matters (4.0).",
+                    "textStyle": {
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

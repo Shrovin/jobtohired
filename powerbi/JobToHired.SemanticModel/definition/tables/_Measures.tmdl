@@ -1,0 +1,124 @@
+table _Measures
+	lineageTag: 99948135-a42b-4e21-906e-93755e72bcd0
+
+	measure Respondents = DISTINCTCOUNT ( fact_responses[response_id] )
+		formatString: 0
+		lineageTag: 4439c9c6-def3-4c3d-a74f-027101acf23c
+
+	measure Recruiters = CALCULATE ( [Respondents], dim_role[role] = "recruiter" )
+		formatString: 0
+		lineageTag: 93adfc03-1f9d-4d67-95d1-1d4365dccd86
+
+	measure 'Avg Rating' = AVERAGE ( fact_ratings[rating] )
+		formatString: 0.00
+		lineageTag: fcd7b743-ef09-4ef9-9c9e-d0033fe1ce60
+
+	measure 'Avg Rating Candidates' = CALCULATE ( [Avg Rating], fact_ratings[respondent_group] = "candidate" )
+		formatString: 0.00
+		lineageTag: 97d96491-1c51-472d-98b2-38fdce597d42
+
+	measure 'Avg Rating Hired' = CALCULATE ( [Avg Rating], fact_ratings[respondent_group] = "hired" )
+		formatString: 0.00
+		lineageTag: 59e5d49b-cb7f-40b7-959d-ca99495059da
+
+	measure 'Avg Rating Recruiters' = CALCULATE ( [Avg Rating], fact_ratings[respondent_group] = "recruiter" )
+		formatString: 0.00
+		lineageTag: c896b7ec-05dc-46fd-9c03-42d007f97a67
+
+	measure 'Perception Gap' =
+			
+			VAR Cand = [Avg Rating Candidates]
+			VAR Rec = [Avg Rating Recruiters]
+			RETURN
+			    IF ( NOT ISBLANK ( Cand ) && NOT ISBLANK ( Rec ), Cand - Rec )
+		formatString: 0.00
+		lineageTag: 8de29ba6-b98e-4cf0-9362-6c7422cbbc24
+
+	measure Raters = DISTINCTCOUNT ( fact_ratings[response_id] )
+		formatString: 0
+		lineageTag: e903e8b1-f05a-424c-812d-f992b10e3e67
+
+	measure 'Respondents Choosing' = DISTINCTCOUNT ( fact_choices[response_id] )
+		formatString: 0
+		lineageTag: 4a9fd517-c6a6-4232-86aa-5cd78c21d89d
+
+	measure '% Choosing' =
+			
+			DIVIDE (
+			    [Respondents Choosing],
+			    CALCULATE ( [Respondents Choosing], REMOVEFILTERS ( fact_choices[choice] ) )
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: de5cda0c-384e-4b9f-b77f-5b031720060b
+
+	measure '% of Respondents' = DIVIDE ( [Respondents], CALCULATE ( [Respondents], ALLSELECTED () ) )
+		formatString: 0%;-0%;0%
+		lineageTag: 3cd40848-2bd1-4329-939a-a67a637a50d1
+
+	measure 'Sample Note' = IF ( [Raters] < 5, "⚠ Small sample (n<5): treat with caution" )
+		lineageTag: 8ab1aebf-0ad4-478a-a8dc-a54c37d2fbdc
+
+	measure Countries = DISTINCTCOUNT ( fact_responses[country_key] )
+		formatString: 0
+		lineageTag: 047813a3-fcc5-4578-acb8-668a6ff58914
+
+	measure 'Last Response' = MAX ( fact_responses[submitted_at] )
+		formatString: dd/mm/yyyy
+		lineageTag: 7753477c-9820-49e0-b92d-d1e8c0410916
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Cumulative Respondents' =
+			
+			CALCULATE (
+			    [Respondents],
+			    FILTER ( ALL ( dim_date[date] ), dim_date[date] <= MAX ( dim_date[date] ) )
+			)
+		formatString: 0
+		lineageTag: 0a291b17-6bc1-4c46-b234-4fe006f330a9
+
+	measure 'Recruiter Note' =
+			
+			IF (
+			    [Recruiters] < 5,
+			    "⚠ Only " & [Recruiters] & " recruiters so far: treat recruiter ratings as early signals."
+			)
+		lineageTag: 0efd1ad5-16ea-4eea-a147-c5638db9369c
+
+	measure 'Selected Factor' = SELECTEDVALUE ( dim_factor[factor_label], "Select a factor" )
+		lineageTag: be565e33-5883-4df3-9097-e01799aed94d
+
+	measure 'Ratings Count' = COUNTROWS ( fact_ratings )
+		formatString: 0
+		lineageTag: 204a95a9-02fa-4b6e-a51d-803a1dcc54a2
+
+	measure 'Answers Labelled' = COUNTROWS ( fact_text_themes )
+		formatString: 0
+		lineageTag: 5ca46983-ec10-4521-bf6e-49f1660d3505
+
+	measure '% Negative' =
+			
+			DIVIDE (
+			    CALCULATE ( [Answers Labelled], fact_text_themes[sentiment] = "negative" ),
+			    [Answers Labelled]
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: bb00d19e-ff39-44b0-9efd-f66b922bdbfc
+
+	measure 'Reject Title' =
+			
+			"Why recruiters reject a CV quickly (n = " & [Recruiters] & " recruiters)"
+		lineageTag: d7516ecb-80b7-404d-91fc-759155fdcafa
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

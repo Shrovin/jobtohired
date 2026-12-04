@@ -1,0 +1,31 @@
+expression LakeUrl = "https://jobtohiredlake26.dfs.core.windows.net/gold/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2e7c1ad5-baf6-4b02-b397-77c730bf28ca
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression GoldFiles =
+		let
+		    Source = AzureStorage.DataLake(LakeUrl)
+		in
+		    Source
+	lineageTag: f0dc514b-d7c0-4c2d-bb26-fab284c0b423
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression fnGold =
+		(name as text) as table =>
+		let
+		    File = Table.SelectRows(GoldFiles, each [Name] = name & ".parquet"){0}[Content],
+		    Data = Parquet.Document(File)
+		in
+		    Data
+	lineageTag: 831f6d3b-b34d-446a-a979-6ab3499296b1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+

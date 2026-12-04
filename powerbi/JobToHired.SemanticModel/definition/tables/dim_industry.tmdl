@@ -1,0 +1,32 @@
+table dim_industry
+	lineageTag: 56bbb77a-49c1-4f6b-b1c3-7975fdc2538d
+
+	column industry_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c5c2727-a9d4-4899-a161-8a5f516a9856
+		summarizeBy: none
+		sourceColumn: industry_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column industry
+		dataType: string
+		lineageTag: 5d890638-67aa-4885-ad3a-7fc800cb0c0a
+		summarizeBy: none
+		sourceColumn: industry
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_industry = m
+		mode: import
+		source =
+				let
+				    Source = fnGold("dim_industry")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["LakeUrl","GoldFiles","fnGold","dim_role","dim_factor","dim_date","dim_country","dim_industry","dim_role_type","dim_experience","dim_age_band","fact_responses","fact_ratings","fact_choices","fact_open_text","_Measures","fact_text_themes"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_role
+ref table dim_factor
+ref table dim_date
+ref table DateTableTemplate_0f54a78e-22d1-46da-b7d4-8a03baf7ede8
+ref table dim_country
+ref table dim_industry
+ref table dim_role_type
+ref table dim_experience
+ref table dim_age_band
+ref table fact_responses
+ref table LocalDateTable_215a0a6f-17c5-427b-ac63-079f4b282348
+ref table fact_ratings
+ref table fact_choices
+ref table fact_open_text
+ref table _Measures
+ref table fact_text_themes
+
+ref cultureInfo en-US
+

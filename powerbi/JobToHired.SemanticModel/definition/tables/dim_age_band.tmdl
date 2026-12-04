@@ -1,0 +1,32 @@
+table dim_age_band
+	lineageTag: d9442d06-1cfc-4489-98ae-dadeb2885d22
+
+	column age_band_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fd000e6f-530a-4c42-8fc3-5ed50afab0da
+		summarizeBy: none
+		sourceColumn: age_band_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band
+		dataType: string
+		lineageTag: 8cb3c012-413f-4be6-95b5-917f0a926e36
+		summarizeBy: none
+		sourceColumn: age_band
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_age_band = m
+		mode: import
+		source =
+				let
+				    Source = fnGold("dim_age_band")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,112 @@
+table fact_ratings
+	lineageTag: 6b5759de-c349-4e55-8045-a1c298c4aae6
+
+	column response_id
+		dataType: string
+		lineageTag: 358c5aac-e37a-46e0-afc7-498eef0053b9
+		summarizeBy: none
+		sourceColumn: response_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column factor_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f6675e85-411c-4ed2-97b9-14d84a83a1d7
+		summarizeBy: none
+		sourceColumn: factor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column respondent_group
+		dataType: string
+		lineageTag: 340f493a-fb8d-46e0-ada5-354588ea9880
+		summarizeBy: none
+		sourceColumn: respondent_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 85052491-9b4d-4d36-9773-35531bc63164
+		summarizeBy: sum
+		sourceColumn: rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f78b5030-0c7c-4dc8-b26d-e3165e99e9d4
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_key
+		dataType: int64
+		formatString: 0
+		lineageTag: caf3788d-1df8-4fc7-9ade-8d583e90b795
+		summarizeBy: none
+		sourceColumn: role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a92ad09-c1e7-4a3a-a1e4-c710c1765fa6
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column industry_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a7a633dc-04a3-403c-9cba-2a6b06004fa2
+		summarizeBy: none
+		sourceColumn: industry_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column role_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: db276e51-d669-4a01-8747-d7956b279bec
+		summarizeBy: none
+		sourceColumn: role_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column experience_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e0971a3-f880-4870-9593-48b17c9a519c
+		summarizeBy: none
+		sourceColumn: experience_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 280f7e51-c2d2-44ee-a5ae-787714b8f810
+		summarizeBy: none
+		sourceColumn: age_band_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_ratings = m
+		mode: import
+		source =
+				let
+				    Source = fnGold("fact_ratings")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

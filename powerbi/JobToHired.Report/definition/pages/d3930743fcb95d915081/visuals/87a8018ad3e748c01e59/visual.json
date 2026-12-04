@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "87a8018ad3e748c01e59",
+  "position": {
+    "x": 148.33333333333334,
+    "y": 66.666666666666671,
+    "z": 6,
+    "height": 150,
+    "width": 300,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Answers Labelled"
+                }
+              },
+              "queryRef": "_Measures.Answers Labelled",
+              "nativeQueryRef": "Answers analyzed",
+              "displayName": "Answers analyzed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% Negative"
+                }
+              },
+              "queryRef": "_Measures.% Negative",
+              "nativeQueryRef": "Negative",
+              "displayName": "Negative"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
