@@ -7,6 +7,17 @@ It compares what candidates *believe* gets people hired with what recruiters *ac
 
 ![Overview page](docs/images/overview.png)
 
+🎥 **90-second demo:**
+
+
+https://github.com/user-attachments/assets/8c9acd74-fcda-4bae-b667-c5ed95902233
+
+
+
+
+
+
+
 ---
 
 ## Key findings (early results)
