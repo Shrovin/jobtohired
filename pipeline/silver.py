@@ -36,6 +36,8 @@ ROLE_TYPE_OTHER_MAP = {
     "navigating officer": "Maritime / navigation",
     "doctor": "Healthcare / clinical",
     "manufacturing, engineering, operations, etc": "Manufacturing & engineering",
+    "nursing": "Healthcare / clinical",
+    "sales": "Customer-facing / operations",
 }
 
 CHANNELS = [
