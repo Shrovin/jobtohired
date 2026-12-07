@@ -19,16 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "Early finding:",
+                    "value": "Early finding: ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "14pt"
                     }
                   },
                   {
-                    "value": " 96% of job seekers apply through LinkedIn, but none of the 10 recently hired got their job there. Referrals (4), company websites (3) and recruiters reaching out (2) led to offers. The top market pressures are visa rules (4.5) and the economy (4.4).",
+                    "value": "97% of job seekers apply through LinkedIn, but none of the 10 recently hired got their job there. Referrals (4), company websites (3) and recruiters reaching out (2) led to offers. Visa rules (4.4) and too many applicants (4.3) are the top pressures, and all 6 recruiters reject CVs with spelling mistakes.e economy (4.4).",
                     "textStyle": {
-                      "fontSize": "14pt"
+                      "fontSize": "16pt"
                     }
                   }
                 ]
